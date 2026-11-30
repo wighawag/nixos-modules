@@ -24,12 +24,12 @@
 #        npm install --package-lock-only --ignore-scripts --legacy-peer-deps
 #        cp package-lock.json <this dir>/wherever-dev-pi-package-lock.json
 #   2. nix store prefetch-file --name pi-<v>.tgz <tarball url>, paste into src.hash
-#   3. set npmDepsHash = "sha256-CHmhzeDXQLAs/Gsym5QAFhBJPx8pwtRgO8l+lm1BJ6E=", build, paste the `got:` hash back
+#   3. set npmDepsHash = "sha256-m4dVa0vpIVwyLalxatt7dngCuwGURfacawQSJar/pwc=", build, paste the `got:` hash back
 {
   pkgs,
   # Explicit, never a dist-tag: an upstream publish must not change what a
   # rebuild produces.
-  version ? "0.10.0",
+  version ? "0.11.0",
 }:
 pkgs.buildNpmPackage {
   pname = "wherever-dev-pi";
@@ -37,7 +37,7 @@ pkgs.buildNpmPackage {
 
   src = pkgs.fetchurl {
     url = "https://registry.npmjs.org/@wherever-dev/pi/-/pi-${version}.tgz";
-    hash = "sha256-QunYguHwgqqoxiOP3hZjkUjGw183XFFMEetpiPxP8lQ=";
+    hash = "sha256-zwmrWjr0ZyektlQGKsz9NSfC90K/wW7+4Mn99T9ushI=";
   };
 
   # Same hook and same absolute `jq` as memonaut-pi, for the same reason (the
@@ -48,7 +48,7 @@ pkgs.buildNpmPackage {
     cp ${./wherever-dev-pi-package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-CHmhzeDXQLAs/Gsym5QAFhBJPx8pwtRgO8l+lm1BJ6E=";
+  npmDepsHash = "sha256-m4dVa0vpIVwyLalxatt7dngCuwGURfacawQSJar/pwc=";
 
   npmFlags = ["--ignore-scripts" "--legacy-peer-deps"];
 
