@@ -39,7 +39,7 @@
   pkgs,
   # Explicit, never a dist-tag: an upstream publish must not change what a
   # rebuild produces.
-  version ? "0.9.0",
+  version ? "0.9.1",
 }:
 pkgs.buildNpmPackage {
   pname = "shipmates-pi";
@@ -47,7 +47,7 @@ pkgs.buildNpmPackage {
 
   src = pkgs.fetchurl {
     url = "https://registry.npmjs.org/@shipmates/pi/-/pi-${version}.tgz";
-    hash = "sha256-k+ESAKD/S5ik9uapUxPSgiQkaeqFzj4v22kH6BmBpmc=";
+    hash = "sha256-vVBO6qc97jvntG17hybv63lpMCUGHAG1LF4LuAoid5c=";
   };
 
   # Same hook and same absolute `jq` as memonaut-pi, for the same reason (the
@@ -58,7 +58,7 @@ pkgs.buildNpmPackage {
     cp ${./shipmates-pi-package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-h72HNZbgSWRpyJY6ce9J2vc1JHzsU7hiH9jbC8G9m2w=";
+  npmDepsHash = "sha256-zy7nAj6933ihPKktqC9Kc86Sm4zgqbejemLw0JpiFzA=";
 
   npmFlags = ["--ignore-scripts" "--legacy-peer-deps"];
 
